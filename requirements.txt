@@ -1,0 +1,11 @@
+-r requirements-api.txt
+duckdb==1.5.4
+holidays==0.111
+httpx==0.29.0
+lightgbm==4.7.0
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==27.0.0
+pydantic==2.14.4
+torch==2.16.0
+truststore==0.10.5

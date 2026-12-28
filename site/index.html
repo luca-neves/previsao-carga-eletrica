@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- DIREÇÃO
+Assunto e leitor: carga elétrica do dia seguinte; quem quer ver se a previsão presta e onde ela falha.
+Regime: bancada. Referência: folha de operação de subestação (traço fino, letra de placa, número alinhado).
+Paleta: papel #fff, fio #d9dee3, tinta #18212b, apoio #5b6670, modelo #1464b4, perda #c2410c, ONS #8a939c.
+Tipografia: Barlow e Barlow Condensed (letra de placa); Bahnschrift como reserva.
+Ordem de leitura: 1) amanhã por área 2) semana prevista contra a real 3) erro por mês 4) onde perde 5) trocas de modelo.
+Movimento: nenhum em repouso. Recusado: cartões de indicador iguais, mapa do Brasil decorativo, fundo escuro com neon. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previsão da carga elétrica do Brasil</title>
+<meta name="description" content="Previsão horária do consumo de energia do dia seguinte nas quatro áreas do sistema elétrico, comparada com a do ONS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#fff;--fio:#d9dee3;--tinta:#18212b;--apoio:#5b6670;--modelo:#1464b4;--banda:#d5e4f4;--perda:#c2410c;--ons:#8a939c;--placa:"Barlow Condensed",Bahnschrift,"Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.45 Barlow,Bahnschrift,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1800px;margin:0 auto;padding:0 32px}
+header{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end;padding-top:22px;padding-bottom:16px}
+h1{font:600 34px/1.1 var(--placa);margin:0;flex:1 1 420px}
+header p{margin:0;color:var(--apoio);max-width:62ch}
+h2{font:600 22px/1.2 var(--placa);margin:0 0 2px}
+.nota{margin:0 0 10px;color:var(--apoio);font-size:15px;max-width:76ch}
+.topo{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:0 40px;border-top:2px solid var(--tinta);padding-top:16px}
+.base{display:grid;grid-template-columns:1.25fr .9fr 1fr;gap:0 40px;border-top:1px solid var(--fio);margin-top:20px;padding-top:16px}
+.barra{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin:6px 0 4px}
+.grupo{display:flex}
+button{font:500 16px/1 Barlow,Bahnschrift,sans-serif;color:var(--tinta);background:none;border:1px solid var(--fio);padding:0 14px;min-height:36px;cursor:pointer;margin-left:-1px}
+button:hover{background:#f1f4f7}button:focus-visible{outline:2px solid var(--modelo);outline-offset:2px;position:relative;z-index:1}
+button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+button:disabled{color:#a9b1b8;cursor:default;background:none}
+.semana{min-width:190px;text-align:center;align-self:center;font-weight:500}
+.placar{margin-left:auto;font-size:15px;color:var(--apoio)}.placar b{color:var(--tinta);font-weight:600}
+svg{display:block;width:100%;overflow:visible}svg text{font:14px Barlow,Bahnschrift,sans-serif;fill:var(--apoio);font-variant-numeric:tabular-nums}
+svg .forte{fill:var(--tinta);font-weight:600}
+.grade{stroke:#eceff2}.eixo{stroke:var(--fio)}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:var(--apoio);margin:4px 0 0;padding:0;list-style:none}
+.legenda i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--apoio);text-align:right;font-size:15px;padding:4px 0;border-bottom:1px solid var(--tinta)}
+td{text-align:right;padding:9px 0;border-bottom:1px solid var(--fio)}
+th:first-child,td:first-child{text-align:left}th+th,td+td{padding-left:16px}td b+br+span{white-space:nowrap}
+td b{font:600 23px/1 var(--placa);font-variant-numeric:tabular-nums}
+tr.escolhida td{background:#f1f4f7;box-shadow:inset 0 -1px var(--fio)}tr.escolhida td:first-child{box-shadow:inset 3px 0 var(--modelo)}
+td:first-child button{border:0;padding:0 0 0 12px;margin:0;text-align:left;min-height:30px;line-height:1.2}td:first-child button:hover{background:none;text-decoration:underline}
+#dica{position:fixed;pointer-events:none;background:var(--tinta);color:#fff;padding:7px 10px;font-size:15px;line-height:1.35;display:none;z-index:5}
+.estado{margin:14px 0 0;padding-top:10px;font-size:15px;color:var(--apoio)}.estado b{color:var(--tinta);font-weight:600}
+footer{color:var(--apoio);font-size:15px;padding-top:18px;padding-bottom:28px}footer a{color:var(--modelo)}
+@media(max-width:1180px){.topo,.base{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:600px){main,header,footer{padding-left:16px;padding-right:16px}h1{font-size:28px}button{min-height:44px}.placar{margin-left:0}.semana{min-width:0;flex:1;padding:0 8px}.grupo{width:100%}.areas button{flex:1;padding:0 4px;font-size:15px}td:first-child button{min-height:44px}}
+</style>
+</head>
+<body>
+<header><h1 id="titulo">Quanto o Brasil vai consumir de energia amanhã</h1>
+<p>Previsão hora a hora nas quatro áreas do sistema elétrico, feita na véspera, ao lado da previsão do operador nacional (ONS) e do que aconteceu.</p></header>
+<main>
+<section class="topo">
+  <div><h2 id="tituloSemana"></h2>
+    <div class="barra"><div class="grupo areas" id="areas" role="group" aria-label="Área"></div>
+      <div class="grupo"><button id="antes" aria-label="Semana anterior">‹</button><span class="semana" id="semana"></span><button id="depois" aria-label="Semana seguinte">›</button></div>
+      <span class="placar" id="placar"></span></div>
+    <div id="curva"></div>
+    <ul class="legenda"><li><i style="color:var(--tinta)"></i>consumo real</li><li><i style="color:var(--modelo)"></i>modelo, com faixa de 90%</li><li><i style="color:var(--ons);border-top-style:dashed"></i>previsão do ONS</li></ul>
+  </div>
+  <div><h2 id="tituloAmanha"></h2><p class="nota">Em MW médios. A faixa é a da hora de pico.</p>
+    <table><thead><tr><th>Área</th><th>Média</th><th>Pico</th><th>Hora</th></tr></thead><tbody id="tabela"></tbody></table>
+    <p class="estado" id="estado"></p></div>
+</section>
+<section class="base">
+  <div><h2>Erro por mês, 2026</h2><p class="nota" id="notaMes"></p><div id="meses"></div></div>
+  <div><h2>Onde o modelo perde</h2><p class="nota">Erro médio por tipo de dia, no país. Em feriado e recesso, a previsão do ONS é melhor.</p><div id="tipos"></div></div>
+  <div><h2>Quando o modelo foi trocado</h2><p class="nota">Todo mês um modelo novo disputa com o atual os últimos 28 dias. Só entra com 90% de certeza de que erra menos.</p><div id="disputas"></div></div>
+</section>
+</main>
+<footer id="rodape"></footer>
+<div id="dica" role="status"></div>
+<script src="dados.js"></script>
+<script>
+const $=i=>document.getElementById(i), n0=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}), pct=v=>(v*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const pct2=v=>(v*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const DIA=864e5, zero=Date.parse(D.inicio+'T00:00Z'), data=(t,o)=>new Date(t).toLocaleDateString('pt-BR',{timeZone:'UTC',...o}), dm={day:'2-digit',month:'2-digit'};
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'], CURTO={SECO:'Sudeste/C.-Oeste',S:'Sul',NE:'Nordeste',N:'Norte'};
+const ultima=D.dias-7; let area='SECO', ini=ultima;
+const linha=(v,x,y)=>{let s='',abre=true;v.forEach((q,i)=>{if(q==null){abre=true;return}s+=(abre?'M':'L')+x(i).toFixed(1)+' '+y(q).toFixed(1);abre=false});return s};
+function escala(a,b,quantas){const bruto=(b-a)/quantas,p=10**Math.floor(Math.log10(bruto)),passo=[1,2,2.5,5,10].map(k=>k*p).find(k=>k>=bruto),r=[];for(let v=Math.ceil(a/passo)*passo;v<=b;v+=passo)r.push(v);return r}
+function erroDe(c,p){let e=0,s=0;c.forEach((v,i)=>{if(v!=null&&p[i]!=null){e+=Math.abs(v-p[i]);s+=v}});return s?e/s:null}
+
+function semana(){
+  const s=D.series[area], corta=k=>s[k].slice(ini*24,(ini+7)*24), real=corta('real'),ons=corta('ons'),prev=corta('previsto'),fol=corta('folga');
+  const am=ini===ultima&&D.amanha?D.amanha.areas[area]:null, salto=am?Math.round((Date.parse(D.amanha.dia+'T00:00Z')-zero)/DIA)-ini:7, dias=am?salto+1:7;
+  const W=$('curva').clientWidth,cel=W<600,H=cel?300:Math.max(330,Math.min(430,innerHeight*.4)),e=cel?44:58,d=8,t=14,b=30;
+  const todos=[...real,...ons,...prev.map((v,i)=>v==null?null:v+fol[i]),...prev.map((v,i)=>v==null?null:v-fol[i]),...(am?[...am.alto,...am.baixo]:[])].filter(v=>v!=null);
+  const sobra=(Math.max(...todos)-Math.min(...todos))*.03,lo=Math.min(...todos)-sobra,hi=Math.max(...todos)+sobra,x=i=>e+(i+.5)/(dias*24)*(W-e-d),y=v=>t+(hi-v)/(hi-lo)*(H-t-b);
+  let g='';
+  for(const v of escala(lo,hi,5))g+=`<line class="grade" x1="${e}" x2="${W-d}" y1="${y(v)}" y2="${y(v)}"/><text x="${e-8}" y="${y(v)+5}" text-anchor="end">${cel?n0.format(v/1000)+' mil':n0.format(v)}</text>`;
+  for(let k=0;k<dias;k++){const q=zero+(ini+k)*DIA,x0=x(k*24-.5);g+=`<line class="eixo" x1="${x0}" x2="${x0}" y1="${t}" y2="${H-b}"/><text x="${x(k*24+11.5)}" y="${H-8}" text-anchor="middle"${am&&k===salto?' class="forte"':''}>${cel?data(q,{day:'2-digit'}):data(q,{weekday:'short'}).replace('.','')+' '+data(q,dm)}</text>`}
+  const banda=(v,a,z,o)=>{const p=v.map((q,i)=>[i,q]).filter(q=>q[1]!=null);return p.length?`<path fill="var(--banda)" d="M${p.map(([i])=>x(i+o).toFixed(1)+' '+y(a(i)).toFixed(1)).join('L')}L${p.reverse().map(([i])=>x(i+o).toFixed(1)+' '+y(z(i)).toFixed(1)).join('L')}Z"/>`:''};
+  g+=banda(prev,i=>prev[i]+fol[i],i=>prev[i]-fol[i],0);
+  if(am){const o=salto*24;g+=banda(am.previsto,i=>am.alto[i],i=>am.baixo[i],o)+`<path d="${linha(am.previsto,i=>x(i+o),y)}" fill="none" stroke="var(--modelo)" stroke-width="2.5"/>`;
+    if(salto>7)g+=`<text x="${x((7+salto)*12-.5)}" y="${t+(H-t-b)/2}" text-anchor="middle">${cel?'':'dia em aberto'}</text>`}
+  g+=`<path d="${linha(ons,x,y)}" fill="none" stroke="var(--ons)" stroke-width="1.8" stroke-dasharray="5 4"/><path d="${linha(prev,x,y)}" fill="none" stroke="var(--modelo)" stroke-width="2"/><path d="${linha(real,x,y)}" fill="none" stroke="var(--tinta)" stroke-width="2"/><line id="fio" y1="${t}" y2="${H-b}" stroke="var(--tinta)" visibility="hidden"/>`;
+  $('curva').innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Consumo real, previsão do modelo e previsão do ONS, ${D.areas[area]}">${g}</svg>`;
+  const svg=$('curva').firstChild;
+  svg.onpointermove=ev=>{const r=svg.getBoundingClientRect(),i=Math.floor((ev.clientX-r.left-e)/(W-e-d)*dias*24),fora=()=>{$('dica').style.display='none';svg.querySelector('#fio').setAttribute('visibility','hidden')};
+    const j=i-salto*24,q=zero+(ini+Math.floor(i/24))*DIA,cab=`${data(q,dm)}, ${i%24}h`;let txt;
+    if(i<0||i>=dias*24)return fora();
+    if(i<168){const f=v=>v==null?'sem dado':n0.format(v);txt=`${cab}<br>real ${f(real[i])}<br>modelo ${f(prev[i])}<br>ONS ${f(ons[i])}`}
+    else if(am&&j>=0)txt=`${cab}<br>modelo ${n0.format(am.previsto[j])}<br>de ${n0.format(am.baixo[j])} a ${n0.format(am.alto[j])}`;else return fora();
+    const l=svg.querySelector('#fio');l.setAttribute('x1',x(i));l.setAttribute('x2',x(i));l.setAttribute('visibility','visible');mostra(txt,ev)};
+  svg.onpointerleave=()=>{$('dica').style.display='none';svg.querySelector('#fio').setAttribute('visibility','hidden')};
+  $('tituloSemana').textContent=`${D.areas[area]}: previsto e real, em MW médios`;
+  $('semana').textContent=`${data(zero+ini*DIA,dm)} a ${data(zero+(ini+6)*DIA,dm)}`;
+  const em=erroDe(real,prev),eo=erroDe(real,ons);
+  $('placar').innerHTML=`erro na semana: modelo <b>${em==null?'—':pct(em)}</b> · ONS <b>${eo==null?'—':pct(eo)}</b>`;
+  $('antes').disabled=ini===0;$('depois').disabled=ini===ultima;
+  document.querySelectorAll('[data-area]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.area===area));
+  document.querySelectorAll('#tabela tr').forEach(q=>q.classList.toggle('escolhida',q.dataset.linha===area));
+}
+function mostra(txt,ev){const q=$('dica');q.innerHTML=txt;q.style.display='block';const r=q.getBoundingClientRect();q.style.left=Math.min(ev.clientX+14,innerWidth-r.width-8)+'px';q.style.top=Math.max(8,ev.clientY-r.height-12)+'px'}
+
+function tabela(){
+  if(!D.amanha){$('tituloAmanha').textContent='Nenhuma previsão emitida';return}
+  const venceu=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})>D.amanha.dia; // sem rotina nova, "amanhã" seria mentira
+  if(venceu)$('titulo').textContent='Consumo de energia do Brasil, previsto na véspera';
+  $('tituloAmanha').textContent=(venceu?'Última previsão emitida: ':'Previsão para ')+data(Date.parse(D.amanha.dia+'T00:00Z'),{weekday:'long',day:'2-digit',month:'2-digit'});
+  $('tabela').innerHTML=Object.keys(D.areas).map(a=>{const v=D.amanha.areas[a],m=Math.max(...v.previsto),h=v.previsto.indexOf(m);
+    return `<tr data-linha="${a}"><td><button data-ir="${a}">${D.areas[a]}</button></td><td>${n0.format(v.previsto.reduce((p,q)=>p+q)/24)}</td><td><b>${n0.format(m)}</b><br><span>${n0.format(v.baixo[h])} a ${n0.format(v.alto[h])}</span></td><td>${h}h</td></tr>`}).join('');
+  const s=D.saude, u=D.amanha.ultimo_dia_de_carga;
+  $('estado').innerHTML=s.alertas.length?`<b>Alerta:</b> ${s.alertas.join('; ')}.`:`Emitida em ${new Date(D.amanha.emitida_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} com carga conhecida até ${data(Date.parse(u+'T00:00Z'),dm)}. ${s.previsoes_conferidas?`<b>${s.previsoes_conferidas}</b> previsões já conferidas, sem alerta.`:'As curvas do gráfico são a simulação de 2026; a conferência das previsões emitidas começa quando o primeiro dia fechar.'}`;
+}
+function pares(alvo,linhas,rot){ // modelo e ONS na mesma régua, uma linha por grupo
+  const W=$(alvo).clientWidth,alt=linhas.length>6?25:44,t=22,H=t+alt*linhas.length+4,e=rot,d=52,mx=Math.max(...linhas.flatMap(l=>[l.modelo,l.ons]))*1.04,x=v=>e+v/mx*(W-e-d);
+  let g='';for(const v of escala(0,mx*100,W<420?3:4))g+=`<line class="grade" x1="${x(v/100)}" x2="${x(v/100)}" y1="${t-4}" y2="${H}"/><text x="${x(v/100)}" y="12" text-anchor="middle">${v.toLocaleString('pt-BR')}%</text>`;
+  linhas.forEach((l,i)=>{const y=t+alt*(i+.5),pior=l.modelo>l.ons,c=pior?'var(--perda)':'var(--modelo)';
+    g+=`<text x="0" y="${y+(l.sub?-3:5)}" class="${l.sub?'forte':''}">${l.nome}</text>${l.sub?`<text x="0" y="${y+14}">${l.sub}</text>`:''}<line x1="${x(l.modelo)}" x2="${x(l.ons)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2"/><circle cx="${x(l.ons)}" cy="${y}" r="4.5" fill="#fff" stroke="var(--ons)" stroke-width="2"/><circle cx="${x(l.modelo)}" cy="${y}" r="5.5" fill="${c}"/><text x="${x(l.modelo)+(pior?11:-11)}" y="${y+5}" text-anchor="${pior?'start':'end'}" class="forte">${pct(l.modelo)}</text>`});
+  $(alvo).innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${linhas.map(l=>`${l.nome}: modelo ${pct(l.modelo)}, ONS ${pct(l.ons)}`).join('; ')}">${g}</svg><ul class="legenda"><li><svg width="12" height="12" style="display:inline-block;width:12px;vertical-align:-1px"><circle cx="6" cy="6" r="5.5" fill="var(--modelo)"/></svg> modelo (valor escrito)</li><li><svg width="12" height="12" style="display:inline-block;width:12px;vertical-align:-1px"><circle cx="6" cy="6" r="4.5" fill="#fff" stroke="var(--ons)" stroke-width="2"/></svg> ONS</li>${linhas.some(l=>l.modelo>l.ons)?`<li><svg width="12" height="12" style="display:inline-block;width:12px;vertical-align:-1px"><circle cx="6" cy="6" r="5.5" fill="var(--perda)"/></svg> modelo pior que o ONS</li>`:''}</ul>`;
+}
+function disputas(){
+  const l=D.disputas.slice(1),W=$('disputas').clientWidth,H=250,t=16,b=46,e=44,d=6,x=i=>e+(i+.5)/l.length*(W-e-d),y=v=>t+(1-v)*(H-t-b);let g='';
+  for(const v of[0,.5,.9])g+=`<line x1="${e}" x2="${W-d}" y1="${y(v)}" y2="${y(v)}" stroke="${v===.9?'var(--tinta)':'#eceff2'}"/><text x="${e-8}" y="${y(v)+5}" text-anchor="end"${v===.9?' class="forte"':''}>${v*100}%</text>`;
+  l.forEach((q,i)=>{const v=q.chance_de_ser_melhor,m=+q.mes.slice(5);g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(0)}" y2="${y(v)}" stroke="${q.trocou?'var(--modelo)':'#c3cad0'}" stroke-width="2"/><circle cx="${x(i)}" cy="${y(v)}" r="5.5" fill="${q.trocou?'var(--modelo)':'#fff'}" stroke="${q.trocou?'var(--modelo)':'var(--ons)'}" stroke-width="2"/><text x="${x(i)}" y="${H-b+18}" text-anchor="middle">${W/l.length<27?MESES[m-1][0]:MESES[m-1]}</text>${m===1||!i?`<text x="${x(i)}" y="${H-b+37}" text-anchor="middle" class="forte">${q.mes.slice(0,4)}</text>`:''}`});
+  $('disputas').innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Certeza de que o modelo novo erra menos, por mês. Trocas em ${l.filter(q=>q.trocou).map(q=>q.mes).join(', ')}">${g}</svg><p class="estado" style="margin-top:0;padding-top:0"><b>${l.filter(q=>q.trocou).length} trocas em ${l.length} disputas</b> (pontos cheios). Em 2026 o erro foi ${pct2(D.politicas["com portão"])}; trocando todo mês, seria ${pct2(D.politicas["todo mês"])}; sem trocar nunca, ${pct2(D.politicas.nunca)}.</p>`;
+}
+function tudo(){semana();
+  const A=D.avaliacao;pares('meses',Object.entries(A.por_mes).map(([m,v])=>({nome:MESES[+m.slice(5)-1],...v})),42);
+  pares('tipos',['dia comum','fim de semana','vizinho de feriado ou recesso','feriado'].map(k=>({nome:{'vizinho de feriado ou recesso':'Véspera e recesso'}[k]||k[0].toUpperCase()+k.slice(1),sub:A.por_tipo_de_dia[k].dias+' dias',...A.por_tipo_de_dia[k]})),130);disputas()}
+{const A=D.avaliacao,v=x=>Math.abs(x).toLocaleString('pt-BR',{maximumFractionDigits:2,minimumFractionDigits:2});
+ $('notaMes').textContent=`No ano, ${v(A.erro.modelo*100)}% do consumo do país, contra ${v(A.erro.ons*100)}% do ONS. Dezembro vai até o dia ${data(Date.parse(A.ate+'T00:00Z'),{day:'numeric'})}.`;
+ $('rodape').innerHTML=`<b>Erro</b> é a soma das diferenças entre previsto e real, dividida pelo consumo real. A previsão do ONS fica em média ${v(A.vies.ons*100)}% abaixo do consumo; corrigida por esse desvio, ela erra ${v(A.erro.ons_ajustado*100)}%, contra ${v(A.erro.modelo*100)}% do modelo. O ONS prevê para operar o sistema com segurança, não para ganhar esta comparação. A faixa de 90% conteve ${pct(A.cobertura.Brasil)} das horas.<br>Fontes: <a href="https://dados.ons.org.br/">ONS</a>, carga verificada e programada, em média horária; <a href="https://open-meteo.com/">Open-Meteo</a>, previsão do tempo emitida 48 horas antes, média das cidades (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Simulação de 2026, com dados até ${data(Date.parse(A.ate+'T00:00Z'),{...dm,year:'numeric'})}.`}
+$('areas').innerHTML=Object.keys(D.areas).map(a=>`<button data-area="${a}">${CURTO[a]}</button>`).join('');
+document.addEventListener('click',e=>{const a=e.target.dataset.area||e.target.dataset.ir;if(a){area=a;semana()}});
+$('antes').onclick=()=>{ini=Math.max(0,ini-7);semana()};$('depois').onclick=()=>{ini=Math.min(ultima,ini+7);semana()};
+tabela();tudo();document.fonts.ready.then(tudo);let larg=innerWidth;addEventListener('resize',()=>{if(innerWidth!==larg){larg=innerWidth;tudo()}});
+</script>
+</body>
+</html>

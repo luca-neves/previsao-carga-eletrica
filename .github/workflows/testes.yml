@@ -1,0 +1,28 @@
+name: testes
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu   # a versão padrão traz a placa de vídeo junto
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q testes/test_carga.py
+      - run: python testes/conferir.py
+  conteiner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t carga .
+      - name: sobe a API e lê a última previsão
+        run: |
+          docker run -d -p 8000:8000 --name api carga
+          for i in $(seq 1 20); do curl -fs localhost:8000/areas && break; sleep 1; done
+          curl -fsS "localhost:8000/previsoes/ultima?area=S"
+          curl -fsS localhost:8000/saude

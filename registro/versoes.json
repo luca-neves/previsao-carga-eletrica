@@ -1,0 +1,14 @@
+[
+ {
+  "disputa": "2026-12-25 00:00:00",
+  "versao": 1,
+  "trocou": true,
+  "motivo": "primeira versão"
+ },
+ {
+  "disputa": "2026-12-25",
+  "versao": 2,
+  "trocou": true,
+  "motivo": "média de árvore e rede no lugar da árvore sozinha; ver registro/avaliacao.json"
+ }
+]

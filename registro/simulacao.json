@@ -1,0 +1,250 @@
+{
+ "ensaio_2025": {
+  "Brasil": {
+   "programada": 0.022518034985380023,
+   "arvore": 0.016240455866157025,
+   "rede": 0.01588851688356979,
+   "todo mês": 0.015065648603779182,
+   "repetir": 0.03274114083145849,
+   "nunca": 0.01563042072120512,
+   "com portão": 0.015517023253988434,
+   "ons_ajustado": 0.02017974784317523
+  },
+  "N": {
+   "programada": 0.03264923636429687,
+   "arvore": 0.02061739723019429,
+   "rede": 0.021532273245588547,
+   "todo mês": 0.020510964544184825,
+   "repetir": 0.0330488309669869,
+   "nunca": 0.021224919266068006,
+   "com portão": 0.021071789681932386,
+   "ons_ajustado": 0.030448938178880072
+  },
+  "NE": {
+   "programada": 0.03056862277466713,
+   "arvore": 0.021609559312879556,
+   "rede": 0.021838561690024325,
+   "todo mês": 0.020954431262695406,
+   "repetir": 0.03393755117424423,
+   "nunca": 0.021438374962465416,
+   "com portão": 0.021280199484064767,
+   "ons_ajustado": 0.029529018475096702
+  },
+  "S": {
+   "programada": 0.044597407285004706,
+   "arvore": 0.03427847777497103,
+   "rede": 0.03461969235692038,
+   "todo mês": 0.03228640334826958,
+   "repetir": 0.056373785849484236,
+   "nunca": 0.03333533745884587,
+   "com portão": 0.03270607612408802,
+   "ons_ajustado": 0.0439373715213398
+  },
+  "SECO": {
+   "programada": 0.026812629587622455,
+   "arvore": 0.02194299052946388,
+   "rede": 0.020854942407155193,
+   "todo mês": 0.02003542948990996,
+   "repetir": 0.04505865330787144,
+   "nunca": 0.020437410389697756,
+   "com portão": 0.02056116378141776,
+   "ons_ajustado": 0.02525467091887288
+  }
+ },
+ "prova_2026": {
+  "Brasil": {
+   "programada": 0.022470080993955994,
+   "arvore": 0.01791003462869124,
+   "rede": 0.01623571893689702,
+   "todo mês": 0.015989955387332253,
+   "repetir": 0.0389324895943345,
+   "nunca": 0.016569458984915044,
+   "com portão": 0.016134803496586355,
+   "ons_ajustado": 0.01900092839690436
+  },
+  "N": {
+   "programada": 0.02785162392796139,
+   "arvore": 0.020698802796523086,
+   "rede": 0.020548951067471614,
+   "todo mês": 0.0197689395074227,
+   "repetir": 0.032964290617685736,
+   "nunca": 0.020627566222607367,
+   "com portão": 0.01987932850035001,
+   "ons_ajustado": 0.025351523685244546
+  },
+  "NE": {
+   "programada": 0.028010882294516235,
+   "arvore": 0.02328968387665929,
+   "rede": 0.022323230893324112,
+   "todo mês": 0.021763500400597765,
+   "repetir": 0.03738132273227762,
+   "nunca": 0.022645851590429485,
+   "com portão": 0.021955815988711304,
+   "ons_ajustado": 0.02608479640643771
+  },
+  "S": {
+   "programada": 0.042961145879350814,
+   "arvore": 0.03776452375333687,
+   "rede": 0.033433595749143175,
+   "todo mês": 0.033723762092198774,
+   "repetir": 0.0636499753208631,
+   "nunca": 0.035341894856124434,
+   "com portão": 0.03384244122545806,
+   "ons_ajustado": 0.04052015129198759
+  },
+  "SECO": {
+   "programada": 0.026075729018227016,
+   "arvore": 0.02288931642946141,
+   "rede": 0.021011884655350095,
+   "todo mês": 0.020516581886732624,
+   "repetir": 0.05204243837150386,
+   "nunca": 0.021238124349264427,
+   "com portão": 0.02069229368739088,
+   "ons_ajustado": 0.024203183734532306
+  }
+ },
+ "ate": "2026-12-24",
+ "trocas": [
+  {
+   "mes": "2025-07",
+   "trocou": true,
+   "motivo": "primeira versão"
+  },
+  {
+   "mes": "2025-08",
+   "erro_atual": 0.0172240740819995,
+   "erro_novo": 0.017399993140376845,
+   "chance_de_ser_melhor": 0.166,
+   "trocou": false,
+   "motivo": "o novo erra menos em 17% das reamostragens"
+  },
+  {
+   "mes": "2025-09",
+   "erro_atual": 0.017231589005592317,
+   "erro_novo": 0.017106561027477138,
+   "chance_de_ser_melhor": 0.6885,
+   "trocou": false,
+   "motivo": "o novo erra menos em 69% das reamostragens"
+  },
+  {
+   "mes": "2025-10",
+   "erro_atual": 0.019569537366809622,
+   "erro_novo": 0.01925366532140718,
+   "chance_de_ser_melhor": 0.8845,
+   "trocou": false,
+   "motivo": "o novo erra menos em 88% das reamostragens"
+  },
+  {
+   "mes": "2025-11",
+   "erro_atual": 0.024999549738899514,
+   "erro_novo": 0.024642422332769722,
+   "chance_de_ser_melhor": 0.79625,
+   "trocou": false,
+   "motivo": "o novo erra menos em 80% das reamostragens"
+  },
+  {
+   "mes": "2025-12",
+   "erro_atual": 0.023397449650680233,
+   "erro_novo": 0.022636087544871855,
+   "chance_de_ser_melhor": 0.93975,
+   "trocou": true,
+   "motivo": "o novo erra menos em 94% das reamostragens"
+  },
+  {
+   "mes": "2026-01",
+   "erro_atual": 0.03504024684828794,
+   "erro_novo": 0.03507365459598739,
+   "chance_de_ser_melhor": 0.45325,
+   "trocou": false,
+   "motivo": "o novo erra menos em 45% das reamostragens"
+  },
+  {
+   "mes": "2026-02",
+   "erro_atual": 0.02649189367015391,
+   "erro_novo": 0.026329431865835314,
+   "chance_de_ser_melhor": 0.64825,
+   "trocou": false,
+   "motivo": "o novo erra menos em 65% das reamostragens"
+  },
+  {
+   "mes": "2026-03",
+   "erro_atual": 0.028577438773293013,
+   "erro_novo": 0.028884085198412415,
+   "chance_de_ser_melhor": 0.27925,
+   "trocou": false,
+   "motivo": "o novo erra menos em 28% das reamostragens"
+  },
+  {
+   "mes": "2026-04",
+   "erro_atual": 0.020309998114831546,
+   "erro_novo": 0.01931472076337184,
+   "chance_de_ser_melhor": 0.99825,
+   "trocou": true,
+   "motivo": "o novo erra menos em 100% das reamostragens"
+  },
+  {
+   "mes": "2026-05",
+   "erro_atual": 0.02534440878443532,
+   "erro_novo": 0.025694786952914363,
+   "chance_de_ser_melhor": 0.019,
+   "trocou": false,
+   "motivo": "o novo erra menos em 2% das reamostragens"
+  },
+  {
+   "mes": "2026-06",
+   "erro_atual": 0.018685496469143997,
+   "erro_novo": 0.01822623202525865,
+   "chance_de_ser_melhor": 0.98625,
+   "trocou": true,
+   "motivo": "o novo erra menos em 99% das reamostragens"
+  },
+  {
+   "mes": "2026-07",
+   "erro_atual": 0.025406958546453515,
+   "erro_novo": 0.02507980004810408,
+   "chance_de_ser_melhor": 0.98925,
+   "trocou": true,
+   "motivo": "o novo erra menos em 99% das reamostragens"
+  },
+  {
+   "mes": "2026-08",
+   "erro_atual": 0.019542859802853266,
+   "erro_novo": 0.019311714928133147,
+   "chance_de_ser_melhor": 0.984,
+   "trocou": true,
+   "motivo": "o novo erra menos em 98% das reamostragens"
+  },
+  {
+   "mes": "2026-09",
+   "erro_atual": 0.018522039858016162,
+   "erro_novo": 0.018544365482488463,
+   "chance_de_ser_melhor": 0.4375,
+   "trocou": false,
+   "motivo": "o novo erra menos em 44% das reamostragens"
+  },
+  {
+   "mes": "2026-10",
+   "erro_atual": 0.02107029504918336,
+   "erro_novo": 0.021189812809862516,
+   "chance_de_ser_melhor": 0.267,
+   "trocou": false,
+   "motivo": "o novo erra menos em 27% das reamostragens"
+  },
+  {
+   "mes": "2026-11",
+   "erro_atual": 0.02156693872995868,
+   "erro_novo": 0.021432863545163713,
+   "chance_de_ser_melhor": 0.681,
+   "trocou": false,
+   "motivo": "o novo erra menos em 68% das reamostragens"
+  },
+  {
+   "mes": "2026-12",
+   "erro_atual": 0.024855764167324282,
+   "erro_novo": 0.02461059208965461,
+   "chance_de_ser_melhor": 0.762,
+   "trocou": false,
+   "motivo": "o novo erra menos em 76% das reamostragens"
+  }
+ ]
+}
